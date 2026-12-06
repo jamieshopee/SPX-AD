@@ -1,5 +1,31 @@
 # CHANGELOG
 
+## 商品影子關閉狀態於 Transform 後持續同步修正 - 2026-12-06
+
+Status：**Code Completed；Jamie Manual Validation PASS；Docs Commit：Pending**
+Code Commit：`086e6009f8a6f1fd61a148408a8362a78002f120`（`086e600`）
+Commit subject：`fix: preserve disabled product shadow during transforms`
+Parent：`76c36d78890a5bc4da2c231c5ddcb20657b11f3e`
+Scope：`M js/layout-runtime.js`
+Stat：`1 file changed, 2 insertions(+)`
+
+### Bug / Root Cause
+
+- 右側欄關閉商品影子後，移動商品會使影子再次顯現。
+- Job state 的 `productShadowEnabled` 正確維持關閉，但 Canvas shadow settings handler 未同步商品 box 的 `dataset.shadowEnabled`；後續 transform、reset 或 redraw 讀取舊狀態並重新繪製影子。
+
+### Fix / Scope
+
+- 於 `js/layout-runtime.js` 的三商品與 Single Product shadow settings handler，在既有 `BNProductShadowAdapter.update()` 前同步 `dataset.shadowEnabled`；關閉為 `'0'`，開啟為 `'1'`。
+- 商品影子關閉後，後續商品 transform、reset 及 redraw 維持關閉，直到使用者再次手動開啟。
+- Affected Scope：三商品版型及 1 人＋1 品 Single Product，涵蓋 `984×309`、`1080×1920`、`1599×1080`、`3189×3992` 四個正式尺寸。
+- 保留既有 Job state、右側欄開關與 label、個別商品 shadow settings、`light: off`、商品 transform、layout state 及 shadow renderer。
+
+### Validation
+
+- Codex 靜態檢查 PASS；Jamie Manual Validation PASS。
+- 未將未明確回報的個別尺寸、操作項目或瀏覽器測試另行標記為 PASS。
+
 ## 一鍵關閉商品影子回歸修正 - 2026-11-09
 
 Status：**Code Completed；Jamie Chrome Manual Validation PASS；Docs Commit：Pending**
