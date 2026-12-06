@@ -825,6 +825,7 @@
       var shadowBox = shadowZone && shadowZone.querySelector('.bn-prod-box[data-id="' + e.data.id + '"]');
       if (shadowBox && window.BNProductShadowAdapter) {
         shadowBox._bnShadowSettings = window.BNProductShadowAdapter.normalize(e.data.settings || {});
+        shadowBox.dataset.shadowEnabled = e.data.enabled === false ? '0' : '1';
         window.BNProductShadowAdapter.update(shadowBox, shadowBox._bnShadowSettings, e.data.enabled !== false);
       }
     }
@@ -833,6 +834,7 @@
       var singleShadowBox = document.querySelector('#bn-zone-singleprod .bn-single-product-box');
       if (singleShadowBox && window.BNProductShadowAdapter) {
         singleShadowBox._bnShadowSettings = window.BNProductShadowAdapter.normalize(e.data.settings || {});
+        singleShadowBox.dataset.shadowEnabled = e.data.enabled === false ? '0' : '1';
         window.BNProductShadowAdapter.update(singleShadowBox, singleShadowBox._bnShadowSettings, e.data.enabled !== false);
       }
     }
